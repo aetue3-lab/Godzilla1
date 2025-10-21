@@ -1,0 +1,161 @@
+/* ----- Base / Layout ----- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  color: #fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Background image with readability overlay */
+body {
+  background-image: url('https://www.ixpap.com/images/2023/12/Godzilla-Minus-One-Wallpaper-5.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /* dark overlay improves text contrast */
+  background: rgba(0,0,0,0.45);
+  pointer-events: none;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  background: #111;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.skip-link:focus { left: 10px; }
+
+/* Page title */
+.page-header {
+  text-align: center;
+  padding: 48px 16px 8px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw + 1rem, 3.25rem);
+  color: cyan; /* keeps your original vibe */
+  letter-spacing: 0.5px;
+  text-shadow: 0 3px 14px rgba(0,0,0,0.45);
+}
+
+/* Main content card */
+.content-container {
+  max-width: 900px;
+  margin: 32px auto 80px;
+  padding: 28px 28px 36px;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+}
+
+/* Paragraph spacing & readability */
+.intro p {
+  margin: 0 0 28px;
+  font-size: clamp(1rem, 0.7vw + 0.9rem, 1.15rem);
+}
+
+/* ----- Buttons ----- */
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  will-change: transform, filter;
+  outline: none;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+  filter: brightness(1.08);
+}
+.btn:active { transform: translateY(0); }
+
+/* Accessible focus ring */
+.btn:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(0,0,0,0.6),
+    0 0 0 6px rgba(0,255,255,0.55);
+}
+
+/* Your original button palettes, refined */
+.monster-button {
+  background: linear-gradient(to bottom, #d4af37, #b8860b); /* gold */
+}
+.space-button {
+  background: linear-gradient(to bottom, #009688, #00695c); /* teal */
+}
+
+/* ----- Responsive polish ----- */
+@media (max-width: 640px) {
+  .content-container { margin: 20px 14px 60px; padding: 20px; }
+  .button-container { gap: 12px; }
+  .btn { width: 100%; text-align: center; }
+  .page-header { padding-top: 36px; }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+/* Optional figure styling if you add images */
+.figure {
+  margin: 20px 0 28px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.figure figcaption {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  background: rgba(0,0,0,0.4);
+}
+
+/* Feature lists spacing */
+.feature-list {
+  margin: 0 0 28px;
+  padding-left: 20px;
+}
+.feature-list li { margin: 6px 0; }
+
+
+
+
+
